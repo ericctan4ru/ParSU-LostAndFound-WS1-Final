@@ -35,6 +35,6 @@ At Partido State University–Goa Campus, lost items are often recorded in logbo
 - Generate monthly summaries of found, released, and unclaimed items.
 - Send claim-status notifications to claimants.
 
-## 6. Similar apps I looked at
+## 6. Similar apps we looked at
 - **[iLost](https://ilost.co/)** — Borrow its simple found-item search and item-claim process.
 - **[Chargerback](https://www.chargerback.com/)** — Borrow its organized lost-item report and tracking process.
