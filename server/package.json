@@ -1,0 +1,10 @@
+{
+  "name": "parsu-lostfound-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express REST API for ParSU-LostAndFound",
+  "main": "index.js",
+  "scripts": {"dev": "node --watch dev.js", "start": "node dev.js", "check": "node --check index.js && node --check dev.js"},
+  "dependencies": {"cors": "^2.8.5", "dotenv": "^16.6.1", "express": "^4.21.2", "pg": "^8.16.3"},
+  "engines": {"node": ">=20"}
+}

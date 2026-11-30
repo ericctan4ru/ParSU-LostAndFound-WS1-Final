@@ -1,0 +1,11 @@
+# Never push credentials to GitHub
+.env
+.env.*
+!.env.example
+config.local.php
+**/config.local.php
+node_modules/
+dist/
+.vercel/
+*.log
+.DS_Store
