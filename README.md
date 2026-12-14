@@ -11,6 +11,14 @@ ParSU Lost-and-Found is a simple website for keeping records of items found arou
 
 Instead of checking records one by one, users can search for an item, filter the list, and view its details. The website also lets us add new item records, update existing information, and delete records when allowed by the database.
 
+## Team members and roles
+
+| Member | Role | Responsibilities |
+|---|---|---|
+| Mia R. Casiño | Frontend Developer | React interface, item forms, search, filters, and responsive layout |
+| Eric P. Tanay | Backend and Database Developer | Express API, PostgreSQL integration, database queries, and validation |
+| Both members | Project Collaboration | Testing, frontend-backend integration, documentation, and deployment checking |
+
 ## Live project
 
 - **Website:** https://par-su-lost-and-found-ws-1-final.vercel.app/
@@ -28,6 +36,27 @@ Instead of checking records one by one, users can search for an item, filter the
 - View basic counts for total, stored, and released items
 - Show messages for successful actions and form errors
 
+## Major database table
+
+The main table used for the CRUD requirement is `items`.
+
+| Column | Data Type | Rules |
+|---|---|---|
+| item_id | INTEGER | Primary Key, auto-generated |
+| category_id | INTEGER | Foreign Key, required |
+| location_id | INTEGER | Foreign Key, required |
+| finder_id | INTEGER | Foreign Key, required |
+| received_by | INTEGER | Foreign Key, required |
+| item_name | VARCHAR(120) | Required, cannot be blank |
+| description | VARCHAR(255) | Required, cannot be blank |
+| found_at | TIMESTAMP | Required |
+| found_place | VARCHAR(150) | Required, cannot be blank |
+| created_at | TIMESTAMP | Required, defaults to current timestamp |
+
+The foreign keys connect each item to its category, storage location, finder, and receiving staff member.
+
+The database also prevents deleting an item that has related claim or release records. The `item_id` is automatically generated, while `created_at` uses the current timestamp by default.
+
 ## Technologies used
 
 - **React and Vite** – website interface
@@ -37,6 +66,39 @@ Instead of checking records one by one, users can search for an item, filter the
 - **GitHub** – source code repository
 
 The React website sends requests to the Express API. The API handles the database queries and connects to Supabase. We deployed the frontend and backend as two separate Vercel projects.
+
+## API routes
+
+The Express backend provides the following endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Checks the API and database connection |
+| GET | `/api/lookups` | Retrieves categories and other lookup data |
+| GET | `/api/summary` | Retrieves item summary counts |
+| GET | `/api/items` | Retrieves the item list with search and filters |
+| GET | `/api/items/:id` | Retrieves one item by ID |
+| POST | `/api/items` | Adds a new item |
+| PUT | `/api/items/:id` | Updates an existing item |
+| DELETE | `/api/items/:id` | Deletes an item when database rules allow it |
+
+The API uses parameterized SQL queries when communicating with PostgreSQL.
+
+## Changes from the original Database project
+
+We based this application on our previous Lost-and-Found Database project. We retained the main item records and related tables while adapting the database and application for the Web Systems 1 requirements.
+
+The main changes include:
+
+- Converted the database from MySQL to PostgreSQL using Supabase.
+- Updated auto-incrementing primary keys to PostgreSQL identity columns.
+- Updated date and time fields to PostgreSQL timestamp types.
+- Adapted SQL queries and parameter placeholders for PostgreSQL.
+- Added an Express API to handle database operations.
+- Added a React interface for searching, viewing, adding, editing, and deleting item records.
+- Added database validation and constraints to protect related records.
+
+These changes allowed us to connect our database project to a working web application.
 
 ## Project folders
 
@@ -84,6 +146,20 @@ Make sure `client/.env` contains `VITE_API_URL=http://localhost:3001`, then open
 We tested the project locally and on the deployed website. Search, filters, viewing item details, adding, editing, and deleting a test item worked. We also checked that the changes stayed saved after refreshing the page.
 
 The database prevents deleting items that are already connected to claim or release records. For the CRUD demo, we use a newly added sample item.
+
+## Application screenshots
+
+### Desktop List View
+
+![Desktop List View](docs/screenshots/desktop-list.png)
+
+### Add/Edit Item Form
+
+![Add/Edit Item Form](docs/screenshots/item-form.png)
+
+### Mobile Responsive View
+
+![Mobile View](docs/screenshots/mobile-view.png)
 
 ## Note
 
